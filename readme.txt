@@ -1,7 +1,8 @@
 === CSS Selectors ===
 Contributors: giuse
-Stable tag: 0.0.1
-Tested up to: 5.8
+Donate link: buymeacoffee.com/josem
+Stable tag: 0.0.2
+Tested up to: 6.3
 Requires at least: 4.6
 Tags: CSS selectors, CSS, style
 Requires PHP: 5.6
@@ -24,3 +25,9 @@ To see if it works, in the frontend right-click with your mouse and click on "In
 The only elements that may still miss a CSS class are those ones that are added dynamically through JavaScript. In this last case the plugin can't do anything, because it works only on the server before sending the page to the browser.
 
 It adds no HTTP requests, and no queries to the database.
+
+
+== Changelog ==
+
+= 0.0.2 =
+* Changed: class name assigned to empty elements

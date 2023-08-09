@@ -6,7 +6,7 @@ Author: Jose Mortellaro
 Author URI: https://josemortellaro.com
 Domain Path: /languages/
 Text Domain: css-sel
-Version: 0.0.1
+Version: 0.0.2
 */
 /*  This program is free software; you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
@@ -39,14 +39,32 @@ function eos_cs_add_selectors( $content ){
   libxml_use_internal_errors( true );
   $dom->loadHTML( '<html><head></head><body>'.do_shortcode( $content ) ).'</body></html>';
   $elements = $dom->getElementsByTagName( '*' );
-  $n = 0;
+  $n = 0;$e = 0;
   foreach( $elements as $element ){
     $class_name = $element->getAttribute( 'class' );
     if( !$class_name || '' === $class_name ){
       $tag_name = $element->tagName;
       if( in_array( $tag_name,array( 'html','head','body' ) ) ) continue;
       $innerTEXT = $element->textContent;
-      $new_class = $innerTEXT && '' !== $innerTEXT ? 'css-sel-'.esc_attr( $tag_name ).'-'.substr( md5( $innerTEXT ),0,6 ) : 'css-sel-'.esc_attr( $tag_name ).'-'.substr( md5( $n ),0,6 );
+      if( $innerTEXT && '' !== $innerTEXT ){
+        $new_class = 'css-sel-'.esc_attr( $tag_name ).'-'.substr( md5( $innerTEXT ),0,6 );
+      }
+      else{
+        foreach( array( 'width','srcset','src','href','value' ) as $attr_name ){
+          if( $element->hasAttribute( $attr_name ) ){
+            $attr_value = $element->getAttribute( $attr_name );
+            if( $attr_value && '' !== $attr_value ){
+              $k = $attr_value;
+              break;
+            }
+          }
+          else{
+            $k = $e;
+          }
+        }
+        $new_class = 'css-sel-'.esc_attr( $tag_name ).'-'.substr( md5( $k ),0,6 );
+        ++$e;
+      }
       $element->setAttribute( 'class',$new_class );
     }
     ++$n;
