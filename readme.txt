@@ -1,8 +1,7 @@
 === CSS Selectors ===
 Contributors: giuse
-Donate link: buymeacoffee.com/josem
-Stable tag: 0.0.2
-Tested up to: 6.3
+Stable tag: 0.0.3
+Tested up to: 7.2
 Requires at least: 4.6
 Tags: CSS selectors, CSS, style
 Requires PHP: 5.6
@@ -27,7 +26,16 @@ The only elements that may still miss a CSS class are those ones that are added 
 It adds no HTTP requests, and no queries to the database.
 
 
+
+== Help ==
+If you need help open a thread on the support forum of this plugin.
+Please, before posting enable the debugging in wp-config.php. Need a step-by-step guide? Read <a href="https://freesoul-deactivate-plugins.com/how-to-enable-debugging-in-wordpress-a-step-by-step-guide/">this detailed tutorial</a> on <a href="https://freesoul-deactivate-plugins.com/how-to-enable-debugging-in-wordpress-a-step-by-step-guide/">how to enable debugging in WordPress</a> to learn more.
+
+
 == Changelog ==
+
+= 0.0.3 =
+* Checked: WordPress 6.4
 
 = 0.0.2 =
 * Changed: class name assigned to empty elements

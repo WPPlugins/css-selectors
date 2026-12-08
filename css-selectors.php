@@ -4,9 +4,10 @@ Plugin Name: Css-selectors
 Description: It adds CSS selectors in the HTML where there are not.
 Author: Jose Mortellaro
 Author URI: https://josemortellaro.com
+Plugin URI: https://josemortellaro.com
 Domain Path: /languages/
 Text Domain: css-sel
-Version: 0.0.2
+Version: 0.0.3
 */
 /*  This program is free software; you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
